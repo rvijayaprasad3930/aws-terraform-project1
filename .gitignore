@@ -20,3 +20,13 @@ crash.*.log
 *.pem
 *.key
 
+
+# Local backup files
+*.backup
+*.backup-*
+*.before-modules
+
+# Allow non-sensitive environment configuration
+!environments/
+!environments/*/
+!environments/*/terraform.tfvars

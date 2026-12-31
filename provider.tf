@@ -1,10 +1,17 @@
-
 terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+  }
+
+  backend "s3" {
+    bucket       = "rvijayaprasad3930-terraform-state-154770583125-ap-south-1"
+    key          = "project1/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 
