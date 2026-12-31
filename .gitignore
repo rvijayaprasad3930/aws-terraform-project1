@@ -30,3 +30,7 @@ crash.*.log
 !environments/
 !environments/*/
 !environments/*/terraform.tfvars
+
+# Local IAM policy files
+github-oidc-trust-policy*.json
+github-terraform-plan-policy*.json

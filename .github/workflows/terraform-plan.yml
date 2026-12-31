@@ -1,0 +1,57 @@
+
+name: Terraform Plan
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  terraform-plan:
+    name: Plan ${{ matrix.environment }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - environment: dev
+            workspace: default
+          - environment: test
+            workspace: test
+          - environment: prod
+            workspace: prod
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::154770583125:role/GitHubActionsTerraformPlanRole
+          aws-region: ap-south-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Initialize Terraform
+        run: terraform init -input=false
+
+      - name: Select Terraform workspace
+        run: terraform workspace select "${{ matrix.workspace }}"
+
+      - name: Run Terraform plan
+        run: |
+          terraform plan \
+            -input=false \
+            -lock=true \
+            -no-color \
+            -var-file="environments/${{ matrix.environment }}/terraform.tfvars"
