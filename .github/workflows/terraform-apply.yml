@@ -1,0 +1,43 @@
+name: Terraform Controlled Apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select environment
+        required: true
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-plan:
+    name: Review ${{ inputs.environment }} plan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Initialize Terraform
+        run: terraform init -input=false -backend=false
+
+      - name: Validate Terraform
+        run: terraform validate
+
+      - name: Format check
+        run: terraform fmt -check -recursive
+
+      - name: Show selected environment
+        run: |
+          echo "Selected environment: ${{ inputs.environment }}"
+          echo "This workflow performs validation only."
+          echo "No AWS resources will be changed."
