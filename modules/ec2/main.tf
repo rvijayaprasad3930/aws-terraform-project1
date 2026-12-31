@@ -32,8 +32,11 @@ resource "aws_instance" "web_server" {
               EOF
 
   tags = {
-    Name = var.ec2_name
+    Name        = var.ec2_name
+    Environment = var.environment
+    Project     = "devops-project"
   }
+
   lifecycle {
     ignore_changes = [ami]
   }

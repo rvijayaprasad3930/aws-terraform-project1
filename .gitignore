@@ -34,3 +34,9 @@ crash.*.log
 # Local IAM policy files
 github-oidc-trust-policy*.json
 github-terraform-plan-policy*.json
+
+# Local GitHub Apply IAM policy files
+github-apply-oidc-trust-policy*.json
+
+# Temporary Terraform plan file
+tfplan
